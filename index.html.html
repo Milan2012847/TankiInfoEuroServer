@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир Танков 2026 | Боевой Портал</title>
+    <style>
+        :root {
+            --orange: #ff8a00;
+            --dark-gray: #121212;
+            --steel: #2c2c2c;
+            --gold: #fcc200;
+            --bg-body: #080808;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: #d1d1d1;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://cdn-icons-png.flaticon.com') center/contain no-repeat;
+            background-color: #1a1a1a;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--orange);
+        }
+
+        h1 { font-size: 3.5rem; color: #fff; margin: 0; text-transform: uppercase; letter-spacing: 4px; }
+
+        nav {
+            background: #000;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            border-bottom: 1px solid var(--steel);
+        }
+
+        nav a { color: #fff; text-decoration: none; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+        nav a:hover { color: var(--orange); text-shadow: 0 0 10px var(--orange); }
+
+        .container { max-width: 1200px; margin: auto; padding: 40px 20px; }
+
+        section { margin-bottom: 80px; padding: 30px; background: #111; border-radius: 10px; border: 1px solid #222; }
+
+        h2 { color: var(--orange); border-left: 5px solid var(--orange); padding-left: 15px; text-transform: uppercase; }
+
+        /* Интерактивные изображения-ссылки */
+        .img-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 25px 0; }
+        
+        .img-link {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 2px solid var(--steel);
+            display: block;
+            height: 200px;
+            transition: 0.4s;
+        }
+
+        .img-link:hover { border-color: var(--orange); transform: scale(1.03); }
+        .img-link img { width: 100%; height: 100%; object-fit: cover; }
+        .img-link::after { content: '🔍 ОТКРЫТЬ'; position: absolute; bottom: 0; background: rgba(255,138,0,0.8); width: 100%; text-align: center; color: #000; font-weight: bold; padding: 5px 0; transform: translateY(100%); transition: 0.3s; }
+        .img-link:hover::after { transform: translateY(0); }
+
+        /* Механики и режимы */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .feature-card { background: #1a1a1a; padding: 20px; border-radius: 8px; border-top: 3px solid var(--orange); }
+        .feature-card h3 { color: #fff; margin-top: 0; }
+
+        /* Таблица танков */
+        .tank-table-wrapper { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; background: #161616; }
+        th, td { padding: 15px; border: 1px solid #333; text-align: left; }
+        th { background: var(--orange); color: #000; font-weight: bold; }
+        tr:hover { background: rgba(255,255,255,0.05); }
+
+        .highlight-text { color: var(--gold); font-weight: bold; }
+
+        footer { text-align: center; padding: 50px; background: #000; color: #666; border-top: 1px solid var(--steel); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>WORLD OF TANKS</h1>
+    <p style="color: var(--orange); letter-spacing: 2px;">Интерактивная Энциклопедия 2026</p>
+</header>
+
+<nav>
+    <a href="#mechanics">Механики</a>
+    <a href="#modes">Режимы</a>
+    <a href="#tanks">Техника X</a>
+</nav>
+
+<div class="container">
+
+    <!-- Галлерея интерактивных ссылок -->
+    <div class="img-gallery">
+        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtSfhLU47WSfthO2r7XmWIELwTmTuV-90KEQ&s" target="_blank" class="img-link">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtSfhLU47WSfthO2r7XmWIELwTmTuV-90KEQ&s" alt="объект 140">
+        </a>
+        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKwhHtFfyd4hwqbL0I2zoNQ9ZdZLAzVS3BlA&s" target="_blank" class="img-link">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKwhHtFfyd4hwqbL0I2zoNQ9ZdZLAzVS3BlA&s" alt="EBR-105">
+        </a>
+        <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZyZyiYgXOzszu2Cng5Bfl5sfX3orlOgPWug&s" target="_blank" class="img-link">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZyZyiYgXOzszu2Cng5Bfl5sfX3orlOgPWug&s" alt="Тяжелый танк BZ-75">
+        </a>
+    </div>
+
+    <!-- Механики -->
+    <section id="mechanics">
+        <h2>Уникальные Механики Игры</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🚀 Ракетные ускорители</h3>
+                <p>Эксклюзивная фишка китайских ТТ (серия BZ). При нажатии клавиши <b>X</b> танк активирует реактивную тягу: мощность двигателя и максимальная скорость вырастают в 1.5-2 раза. Идеально для быстрого занятия позиций или тарана.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚙️ Гидропневматическая подвеска</h3>
+                <p>Механика японских и шведских танков. Позволяет корпусу "приседать", увеличивая углы вертикальной наводки (УВН) до невероятных значений (-12° и выше). Активируется автоматически при снижении скорости.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🛠️ Полевая модернизация</h3>
+                <p>Система тонкой настройки танка под ваш стиль. Позволяет выбрать между скоростью или живучестью, точностью или скорострельностью, создавая уникальную машину.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Игровые Режимы -->
+    <section id="modes">
+        <h2>Необычные и Ивентовые Режимы</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🐺 Стальной охотник</h3>
+                <p>Танковая «Королевская битва». Игроки на специальных машинах собирают лут, прокачивают модули прямо в бою и выживают в сужающейся зоне аномалии.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏰 Линия фронта</h3>
+                <p>Масштабные сражения 30х30 на огромных картах. Система захвата секторов, авиаудары, возможность возрождения и финальная цель — уничтожение крупнокалиберных дотов.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚔️ Натиск</h3>
+                <p>Соревновательный режим 7х7 для самых сильных. Туман войны, ролевые навыки танков и борьба за престижные ранги в глобальной таблице лидеров.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌍 Глобальная карта</h3>
+                <p>Стратегическая война кланов за провинции. Уникальные танки в награду, дипломатия и битва за ресурсы в реальном времени.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Танки X уровня -->
+    <section id="tanks">
+        <h2>Элита: Танки X уровня и их характеристики</h2>
+        <div class="tank-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Нация</th>
+                        <th>Тип</th>
+                        <th>Ключевая характеристика (2026)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>ИС-7</b></td><td>СССР</td><td>ТТ</td><td>"Щучий нос" и непробиваемая башня. Скорость до 60 км/ч.</td></tr>
+                    <tr><td><b>Maus</b></td><td>Германия</td><td>ТТ</td><td>3000 единиц прочности. Абсолютное бронирование.</td></tr>
+                    <tr><td><b>Leopard 1</b></td><td>Германия</td><td>СТ</td><td>Лазерная точность (разброс 0.26) и высокая мобильность.</td></tr>
+                    <tr><td><b>BZ-75</b></td><td>Китай</td><td>ТТ</td><td>Ракетные заряды для стремительных рывков.</td></tr>
+                    <tr><td><b>Kranvagn</b></td><td>Швеция</td><td>ТТ</td><td>Барабан и рикошетная башня с УВН -12°.</td></tr>
+                    <tr><td><b>EBR 105</b></td><td>Франция</td><td>ЛТ</td><td>Колесный разведчик. Скорость 95 км/ч.</td></tr>
+                    <tr><td><b>STB-1</b></td><td>Япония</td><td>СТ</td><td>Огромный ДПМ и активная подвеска.</td></tr>
+                    <tr><td><b>Obj. 268/4</b></td><td>СССР</td><td>ПТ</td><td>"Омон". Штурмовая ПТ с феноменальной броней лба.</td></tr>
+                    <tr><td><b>FV4005</b></td><td>Британия</td><td>ПТ</td><td>"Бабаха". Разовый урон 1750 единиц (HESH).</td></tr>
+                    <tr><td><b>T95/FV4201</b></td><td>Британия</td><td>ТТ</td><td>Чифтейн. Самый универсальный танк Глобальной карты.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 World of Tanks Fan Portal | Проект создан для демонстрации возможностей HTML/CSS</p>
+</footer>
+
+</body>
+</html>
